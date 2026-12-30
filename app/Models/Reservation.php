@@ -10,6 +10,8 @@ class Reservation extends Model
 {
     use HasFactory;
 
+    public $timestamps = false;
+
     protected $fillable = [
         'reservation_holder',
         'event_id'
