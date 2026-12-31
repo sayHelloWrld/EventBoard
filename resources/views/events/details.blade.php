@@ -38,22 +38,32 @@
         </ul>
         <hr>
         <h5 class="mb-3">Create a Reservation</h5>
-        <form>
+        <form action="{{ route('reservations.create') }}" method="POST">
+            @csrf
             <div class="form-row align-items-end">
                 <div class="col">
-                    <label for="reservationHolderName">Your Name</label>
+                    <label for="reservationHolderName">Reservation Holder</label>
                     <input
                         type="text"
                         id="reservationHolderName"
-                        class="form-control"
+                        name="reservation_holder"
+                        class="form-control @error('reservation_holder') is-invalid @enderror"
                         placeholder="Enter your name"
                         aria-label="Your name"
-                        required
+                        value="{{ old('reservation_holder') }}"
                     >
-                </div>
-
-                <div class="col-auto">
-                    <button type="submit" class="btn btn-primary" @if(count($event->reservations) >= $event->capacity) disabled @endif>Create reservation</button>
+                    @error('reservation_holder')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                    @enderror
+                    <input
+                        type="number"
+                        name="event_id"
+                        value="{{ $event->id }}"
+                        hidden
+                    >
+                    <button type="submit" class="btn btn-primary mt-2" @if(count($event->reservations) >= $event->capacity) disabled @endif>Create reservation</button>
                 </div>
             </div>
         </form>

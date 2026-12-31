@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\EventsController;
+use App\Http\Controllers\ReservationController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,5 +15,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', [EventsController::class, 'index']);
-Route::get('/events/{event}', [EventsController::class, 'details'])->name('events.index');
+Route::get('/', [EventsController::class, 'index'])->name('events.index');
+Route::get('/events/{event}', [EventsController::class, 'details'])->name('events.details');
+
+Route::post('/reservations/create', [ReservationController::class, 'create'])->name('reservations.create');
