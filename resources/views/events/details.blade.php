@@ -72,12 +72,12 @@
 
 <div class="card shadow-sm mt-2">
     <div class="card-body">
-        <form class="mb-4">
+        <form action="{{ route('events.details', $event->id) }}" method="GET" class="mb-4">
             <div class="form-row align-items-end">
                 <div class="col-md-5 mb-2">
                     <label for="filterRating">Filter by Rating</label>
                     <select class="form-control" id="filterRating" name="filterRating">
-                        <option>All Ratings</option>
+                        <option value="">All Ratings</option>
                         <option value="5">5 Stars</option>
                         <option value="4">4 Stars</option>
                         <option value="3">3 Stars</option>
@@ -89,8 +89,9 @@
                 <div class="col-md-5 mb-2">
                     <label for="sortRating">Sort by Rating</label>
                     <select class="form-control" id="sortRating" name="sortRating">
-                        <option value="highest">Highest to Lowest</option>
-                        <option value="lowest">Lowest to Highest</option>
+                        <option value="">None</option>
+                        <option value="desc">Highest to Lowest</option>
+                        <option value="asc">Lowest to Highest</option>
                     </select>
                 </div>
 
