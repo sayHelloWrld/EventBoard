@@ -21,9 +21,7 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link" href="/">TEST</a>
-                    </li>
-                        <a class="nav-link" href="/">TEST 2</a>
+                        <a class="nav-link" href="/">Events</a>
                     </li>
                 </ul>
             </div>
