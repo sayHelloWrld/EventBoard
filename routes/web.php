@@ -15,3 +15,4 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [EventsController::class, 'index']);
+Route::get('/events/{event}', [EventsController::class, 'details']);
