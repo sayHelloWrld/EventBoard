@@ -14,7 +14,7 @@
                     <p class="card-text mb-3">
                         <strong>Time:</strong> {{ $event->time }}
                     </p>
-                    <a href="/" class="btn btn-primary mt-auto">More details</a>
+                    <a href="{{ route('events.details', $event->id) }}" class="btn btn-primary mt-auto">More details</a>
                 </div>
             </div>
         </div>
