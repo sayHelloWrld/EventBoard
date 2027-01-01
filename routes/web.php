@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\EventsController;
 use App\Http\Controllers\ReservationController;
+use App\Http\Controllers\ReviewsController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -19,3 +20,4 @@ Route::get('/', [EventsController::class, 'index'])->name('events.index');
 Route::get('/events/{event}', [EventsController::class, 'details'])->name('events.details');
 
 Route::post('/reservations/create', [ReservationController::class, 'create'])->name('reservations.create');
+Route::post('/reviews/create', [ReviewsController::class, 'create'])->name('reviews.create');

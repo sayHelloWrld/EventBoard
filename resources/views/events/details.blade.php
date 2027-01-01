@@ -119,58 +119,79 @@
         <hr>
         <h5 class="mb-3">Write a Review</h5>
 
-        <form>
+        <form action="{{ route('reviews.create') }}" method="POST">
+            @csrf
             <div class="form-group">
-                <label for="reviewerName">Your Name</label>
+                <label for="reviewerName">Reviewer Name</label>
                 <input
                     type="text"
-                    class="form-control"
+                    class="form-control @error('reviewer_name') is-invalid @enderror"
                     id="reviewerName"
-                    name="reviewerName"
+                    name="reviewer_name"
                     placeholder="Enter your name"
-                    required
+                    value="{{ old('reviewer_name') }}"
                 >
+                @error('reviewer_name')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                @enderror
             </div>
 
             <div class="form-group">
                 <label class="d-block">Rating</label>
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" name="rating" id="rating1" value="1" required>
+                    <input class="form-check-input" type="radio" name="rating" id="rating1" value="1" @if(old('rating') == '1') checked @endif>
                     <label class="form-check-label" for="rating1">1</label>
                 </div>
 
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" name="rating" id="rating2" value="2">
+                    <input class="form-check-input" type="radio" name="rating" id="rating2" value="2" @if(old('rating') == '2') checked @endif>
                     <label class="form-check-label" for="rating2">2</label>
                 </div>
 
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" name="rating" id="rating3" value="3">
+                    <input class="form-check-input" type="radio" name="rating" id="rating3" value="3" @if(old('rating') == '3') checked @endif>
                     <label class="form-check-label" for="rating3">3</label>
                 </div>
 
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" name="rating" id="rating4" value="4">
+                    <input class="form-check-input" type="radio" name="rating" id="rating4" value="4" @if(old('rating') == '4') checked @endif>
                     <label class="form-check-label" for="rating4">4</label>
                 </div>
 
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="radio" name="rating" id="rating5" value="5" checked>
+                    <input class="form-check-input" type="radio" name="rating" id="rating5" value="5" @if(old('rating') == null || old('rating') == '5') checked @endif>
                     <label class="form-check-label" for="rating5">5</label>
                 </div>
             </div>
+            @error('rating')
+                <div class="invalid-feedback" style="display: block">
+                    {{ $message }}
+                </div>
+            @enderror
 
             <div class="form-group">
                 <label for="reviewComment">Comment</label>
                 <textarea
-                    class="form-control"
+                    class="form-control @error('comment') is-invalid @enderror"
                     id="reviewComment"
-                    name="reviewComment"
+                    name="comment"
                     rows="3"
                     placeholder="Write your review..."
-                    required
-                ></textarea>
+                >{{ old('comment') }}</textarea>
+                @error('comment')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                @enderror
             </div>
+            <input
+                type="number"
+                name="event_id"
+                value="{{ $event->id }}"
+                hidden
+            >
             <button type="submit" class="btn btn-primary">Submit review</button>
         </form>
     </div>
